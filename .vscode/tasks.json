@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Gym App",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "main.cpp",
+                "core/*.cpp",
+                "models/*.cpp",
+                "services/*.cpp",
+                "managers/*.cpp",
+                "-I${workspaceFolder}/core",
+                "-I${workspaceFolder}/models",
+                "-I${workspaceFolder}/services",
+                "-I${workspaceFolder}/managers",
+                "-o",
+                "gym_app.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        }
+    ]
+}
